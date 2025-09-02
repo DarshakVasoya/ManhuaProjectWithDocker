@@ -1,0 +1,28 @@
+version: '3.8'
+services:
+  frontend:
+    image: darshakvasoya/frontend:1.0.1
+    env_file:
+      - ./Manhua-Frontend/.env
+    build: ./Manhua-Frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    environment:
+      - NODE_ENV=production
+  backend:
+    image: darshakvasoya/backend:1.0.1
+    env_file:
+      - ./Manhua-Frontend-BackendAPI/.env
+    build: ./Manhua-Frontend-BackendAPI
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+    depends_on:
+      - redis
+  redis:
+      image: redis:7-alpine
+      ports:
+        - "127.0.0.1:6379:6379" # to run locally
